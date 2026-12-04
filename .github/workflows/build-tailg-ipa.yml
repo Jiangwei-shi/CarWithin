@@ -1,0 +1,49 @@
+name: Build TAILG unsigned IPA
+
+on:
+  push:
+    branches:
+      - feature/tailg-cangqiong-2026x
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Erya transport and output settings
+        run: |
+          bash Tools/test_motorcycle.sh
+          bash Tools/test_kove450rr.sh
+
+      - name: Generate Xcode project
+        run: python3 Tools/generate_project.py
+
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild -project TDSCarKit.xcodeproj -scheme TDSCarKit \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/carwithin-build" \
+            CODE_SIGNING_ALLOWED=NO build
+
+      - name: Package and verify IPA
+        run: |
+          app="$RUNNER_TEMP/carwithin-build/Build/Products/Release-iphoneos/TDSCarKit.app"
+          test -d "$app"
+          mkdir -p "$RUNNER_TEMP/carwithin-ipa/Payload"
+          ditto "$app" "$RUNNER_TEMP/carwithin-ipa/Payload/TDSCarKit.app"
+          (cd "$RUNNER_TEMP/carwithin-ipa" && ditto -c -k --sequesterRsrc --keepParent Payload \
+            "$GITHUB_WORKSPACE/CarWithin-tailg-cangqiong-2026x-unsigned.ipa")
+          unzip -t "$GITHUB_WORKSPACE/CarWithin-tailg-cangqiong-2026x-unsigned.ipa" >/dev/null
+          shasum -a 256 "$GITHUB_WORKSPACE/CarWithin-tailg-cangqiong-2026x-unsigned.ipa"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarWithin-tailg-cangqiong-2026x-unsigned-ipa
+          path: CarWithin-tailg-cangqiong-2026x-unsigned.ipa
+          if-no-files-found: error

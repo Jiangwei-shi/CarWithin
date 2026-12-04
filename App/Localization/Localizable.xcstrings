@@ -8829,6 +8829,23 @@
         }
       }
     },
+    "台铃苍穹2026x" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TAILG Cangqiong 2026x"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台铃苍穹2026x"
+          }
+        }
+      }
+    },
     "台铃 H.264 解码失败：{1}" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -23655,6 +23672,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "适用于官方凯越 App 的 Wi-Fi 仪表方案，尚未确认具体车型。先手动加入仪表 Wi-Fi，IP 与端口按仪表二维码填写；默认画面端口 11111、控制端口 11113。仅支持 JPEG 420，暂不包含蓝牙配网、二维码扫描和车把控制。测试后请导出诊断日志，并反馈车型、仪表固件及官方 App 是否能投屏。"
+          }
+        }
+      }
+    },
+    "台铃苍穹2026x：先让 iPhone 手动加入仪表 Wi-Fi，并在仪表打开扫码导航页面，再启动 CarPlay。仪表 IP 留空时尝试当前网段的 .1，失败时填写实际地址；画面端口默认 11111，控制端口默认 11113。此实验模式只支持 Erya JPEG 投屏，暂不支持二维码扫描、蓝牙配网或车把控制。若仪表仅通过蓝牙建立 Wi-Fi 连接，此模式暂时无法连接。声音和操作留在 iPhone。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TAILG Cangqiong 2026x: Manually join the instrument Wi-Fi on your iPhone and open the instrument's QR navigation page before starting CarPlay. A blank IP tries .1 on the current subnet; enter the actual address if that fails. Default video and control ports are 11111 and 11113. This experimental mode supports Erya JPEG projection only; QR scanning, Bluetooth-based Wi-Fi setup and handlebar controls are not included. If the instrument requires Bluetooth to establish Wi-Fi, this mode cannot connect yet. Audio and controls remain on the iPhone."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台铃苍穹2026x：先让 iPhone 手动加入仪表 Wi-Fi，并在仪表打开扫码导航页面，再启动 CarPlay。仪表 IP 留空时尝试当前网段的 .1，失败时填写实际地址；画面端口默认 11111，控制端口默认 11113。此实验模式只支持 Erya JPEG 投屏，暂不支持二维码扫描、蓝牙配网或车把控制。若仪表仅通过蓝牙建立 Wi-Fi 连接，此模式暂时无法连接。声音和操作留在 iPhone。"
           }
         }
       }

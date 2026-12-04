@@ -178,6 +178,12 @@ The instrument receives 480×272 video at up to 20 FPS. Audio uses the iPhone's 
 
 Video and recovery after locking the iPhone have been confirmed on one instrument. If locking invalidates the decoder, CarWithin rebuilds it from a keyframe and resumes; a brief pause may occur. Extended playback, repeated locking, network-loss recovery, and other instruments have not all been verified.
 
+### TAILG Cangqiong 2026x (experimental)
+
+This output uses the Erya JPEG transport, separate from the TL-DASH-V2 mode above. The TAILG Intelligence 3.6.3 app routes this instrument's `tlcp://` QR code (`pid=01B10301`) through its Erya SDK. CarWithin currently provides the Erya video connection only; QR scanning and Bluetooth-based Wi-Fi setup are not implemented. Projection on this vehicle has not been verified.
+
+If the iPhone can join the instrument Wi-Fi manually, select TAILG Cangqiong 2026x under Current output → TAILG and enter the instrument's actual IP under Output settings. A blank IP tries `.1` on the current subnet; this may not be the instrument address. The default video and control TCP ports are `11111` and `11113`. The instrument negotiates the video size; the JPEG target is 10 FPS. If Wi-Fi requires Bluetooth provisioning, this version cannot establish the connection. Audio and controls remain on the iPhone.
+
 ### CFMOTO 5-inch and 6.2-inch dashboards
 
 Join the dashboard Wi-Fi on the iPhone, select the corresponding CFMOTO output, enable dashboard projection and start CarPlay. Set the dashboard address in Output settings. Leaving it blank tries `.1` on the local subnet; this is a guess, not a discovered DHCP gateway. Enter the real address if it fails. A separate PXC session uses TCP 10920/10921/10922 and probe port 10930, with negotiated, aligned video dimensions. Audio and controls remain on the iPhone or its Bluetooth device. The maintainer has no CFMOTO dashboard, so connection, video and background behavior need hardware testing.

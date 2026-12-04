@@ -52,6 +52,8 @@ code += '    func persistSelection() {\n' + save_id + '\n    }\n'
 code += '    func checkBrands() {\n' + brands + '''
         let kove = brands.filter { $0.1.contains(.kove450RRManIsland2) }
         precondition(kove.count == 1 && kove[0].0 == CWL("凯越") && kove[0].1.contains(.kove450RR) && !kove[0].1.contains(.koveInstrument))
+        let tailg = brands.filter { $0.1.contains(.tailgCangqiong2026X) }
+        precondition(tailg.count == 1 && tailg[0].0 == CWL("台铃") && tailg[0].1.contains(.tailing))
         precondition(brands.filter { $0.1.contains(.sundiroNS125LA) }.first?.0 == CWL("本田"))
         precondition(brands.filter { $0.1.contains(.zxmoto25) }.first?.0 == CWL("张雪"))
     }
@@ -77,6 +79,8 @@ code += '    func checkBrands() {\n' + brands + '''
             precondition(defaults.integer(forKey: "headUnitOutputV2") == id)
             precondition(HeadUnitOutput.menuOrder.filter { $0 == expected }.count == 1)
         }
+        precondition(HeadUnitOutput.tailgCangqiong2026X.rawValue == 50)
+        precondition(HeadUnitOutput.menuOrder.filter { $0 == .tailgCangqiong2026X }.count == 1)
         checkBrands()
         func select(_ mode: HeadUnitOutput) {
             headUnitOutput.selectedSegmentIndex = mode.menuIndex
@@ -91,6 +95,13 @@ code += '    func checkBrands() {\n' + brands + '''
         motorcycleAddressField.text = "192.0.2.22"; eryaVideoPortField.text = "13011"; eryaControlPortField.text = "13013"
         select(.kove450RR)
         precondition(motorcycleAddressField.text == "192.0.2.11" && eryaVideoPortField.text == "12011" && eryaControlPortField.text == "12013")
+        select(.tailgCangqiong2026X)
+        precondition(motorcycleAddressField.text == "" && eryaVideoPortField.text == "11111" && eryaControlPortField.text == "11113")
+        motorcycleAddressField.text = "192.0.2.71"; eryaVideoPortField.text = "14011"; eryaControlPortField.text = "14013"
+        select(.kove450RR)
+        precondition(motorcycleAddressField.text == "192.0.2.11" && eryaVideoPortField.text == "12011" && eryaControlPortField.text == "12013")
+        select(.tailgCangqiong2026X)
+        precondition(motorcycleAddressField.text == "192.0.2.71" && eryaVideoPortField.text == "14011" && eryaControlPortField.text == "14013")
         select(.kove450RRManIsland2)
         let next = KoveSettingsFixture(defaults: defaults)
         next.restore(); next.loadMotorcycleAddress()
@@ -105,7 +116,7 @@ func verifyKoveSettings() {
     let defaults = UserDefaults(suiteName: suite)!
     defer { defaults.removePersistentDomain(forName: suite) }
     KoveSettingsFixture(defaults: defaults).verify()
-    print("PASS settings: IDs 0...45, retired ID 27, brand menus, independent JPEG/H.264 IP and ports, restart")
+    print("PASS settings: stable IDs through 50, retired ID 27, brand menus, independent TAILG/KOVE IP and ports, restart")
 }
 '''
 dest.write_text(code.replace('@objc private', 'private').replace('UserDefaults.standard', 'defaults'))

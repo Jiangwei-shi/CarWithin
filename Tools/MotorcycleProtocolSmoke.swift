@@ -27,7 +27,7 @@ final class ThinkerRideBLE {
 }
 @main struct MotorcycleProtocolTests {
     static func main() throws {
-        try expect(MotorcycleProfile.allCases.count == 32, "profile list")
+        try expect(MotorcycleProfile.allCases.count == 33, "profile list")
         let honda = MotorcycleProfile.ns150la.pxcProfile
         try expect(honda.pxcVariant == .ns150la && honda.discoversEasyConn, "NS150LA uses its EasyConn variant")
         let ns150gx = MotorcycleProfile.ns150gx25.pxcProfile
@@ -43,6 +43,11 @@ final class ThinkerRideBLE {
         try expect(MotorcycleProfile.kove625X.menuTitle == MotorcycleProfile.kove625X.title, "verified 625X menu title")
         try expect(MotorcycleProfile.kove450RRManIsland2.menuTitle == MotorcycleProfile.kove450RRManIsland2.title + CWL("（实验）"), "isolated 450RR candidate retains experimental suffix")
         try expect(MotorcycleProfile.koveInstrument.menuTitle == MotorcycleProfile.koveInstrument.title + CWL("（实验）"), "Erya remains experimental")
+        let tailg = MotorcycleProfile.tailgCangqiong2026X
+        try expect(tailg.transport == .erya && tailg.usesEryaPorts && tailg.defaultAddress.isEmpty,
+                   "TAILG B1 uses Erya ports without assuming a fixed instrument IP")
+        try expect(tailg.width == 640 && tailg.height == 480 && tailg.fps == 10 && tailg.menuTitle == tailg.title,
+                   "TAILG Erya JPEG starts with a provisional canvas and uses the requested menu name")
         try expect(MotorcycleProfile.kove450Rally.byteCatBLE && !MotorcycleProfile.kove800X.byteCatBLE, "BLE dialect per model")
         try expect(MotorcycleProfile.benelliTRK.pxcProfile.discoversEasyConn, "new EasyConn discovery gated")
         let query = YunmoProtocol.simple(0xb0, Data([1, 0, 1]))
